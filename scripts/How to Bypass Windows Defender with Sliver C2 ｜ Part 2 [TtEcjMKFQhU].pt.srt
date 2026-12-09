@@ -1,0 +1,1655 @@
+1
+00:00:00,440 --> 00:00:02,310
+ 
+E aí, pessoal?  Bem-vindos de volta ao hacking
+
+2
+00:00:02,310 --> 00:00:02,320
+E aí, pessoal?  Bem-vindos de volta ao hacking
+ 
+
+3
+00:00:02,320 --> 00:00:03,750
+E aí, pessoal?  Bem-vindos de volta ao hacking
+com PJ.
+
+4
+00:00:03,750 --> 00:00:03,760
+com PJ.
+ 
+
+5
+00:00:03,760 --> 00:00:06,030
+com PJ.
+Na primeira parte, instalamos o Sliver C2
+
+6
+00:00:06,030 --> 00:00:06,040
+Na primeira parte, instalamos o Sliver C2
+ 
+
+7
+00:00:06,040 --> 00:00:07,910
+Na primeira parte, instalamos o Sliver C2
+e iniciamos nossa primeira sessão.  E a
+
+8
+00:00:07,910 --> 00:00:07,920
+e iniciamos nossa primeira sessão.  E a
+ 
+
+9
+00:00:07,920 --> 00:00:10,470
+e iniciamos nossa primeira sessão.  E a
+pergunta mais frequente que eu recebia era: como é que se consegue
+
+10
+00:00:10,470 --> 00:00:10,480
+pergunta mais frequente que eu recebia era: como é que se consegue
+ 
+
+11
+00:00:10,480 --> 00:00:12,710
+pergunta mais frequente que eu recebia era: como é que se consegue
+passar pelo antivírus?  Como posso
+
+12
+00:00:12,710 --> 00:00:12,720
+passar pelo antivírus?  Como posso
+ 
+
+13
+00:00:12,720 --> 00:00:14,270
+passar pelo antivírus?  Como posso
+contornar isso?
+
+14
+00:00:14,270 --> 00:00:14,280
+contornar isso?
+ 
+
+15
+00:00:14,280 --> 00:00:16,390
+contornar isso?
+E é possível diminuir o tamanho do implante?
+
+16
+00:00:16,390 --> 00:00:16,400
+E é possível diminuir o tamanho do implante?
+ 
+
+17
+00:00:16,400 --> 00:00:17,870
+E é possível diminuir o tamanho do implante?
+Então hoje vamos responder a essas duas
+
+18
+00:00:17,870 --> 00:00:17,880
+Então hoje vamos responder a essas duas
+ 
+
+19
+00:00:17,880 --> 00:00:19,630
+Então hoje vamos responder a essas duas
+perguntas.  Primeiro, vou mostrar a vocês uma
+
+20
+00:00:19,630 --> 00:00:19,640
+perguntas.  Primeiro, vou mostrar a vocês uma
+ 
+
+21
+00:00:19,640 --> 00:00:22,270
+perguntas.  Primeiro, vou mostrar a vocês uma
+carga útil padrão do Sliver.  O zagueiro
+
+22
+00:00:22,270 --> 00:00:22,280
+carga útil padrão do Sliver.  O zagueiro
+ 
+
+23
+00:00:22,280 --> 00:00:25,110
+carga útil padrão do Sliver.  O zagueiro
+vai perceber isso imediatamente.
+
+24
+00:00:25,110 --> 00:00:25,120
+vai perceber isso imediatamente.
+ 
+
+25
+00:00:25,120 --> 00:00:27,350
+vai perceber isso imediatamente.
+Em seguida, ajustaremos algumas opções e conseguiremos
+
+26
+00:00:27,350 --> 00:00:27,360
+Em seguida, ajustaremos algumas opções e conseguiremos
+ 
+
+27
+00:00:27,360 --> 00:00:30,030
+Em seguida, ajustaremos algumas opções e conseguiremos
+concluir a sessão sem nenhum alerta.
+
+28
+00:00:30,030 --> 00:00:30,040
+concluir a sessão sem nenhum alerta.
+ 
+
+29
+00:00:30,040 --> 00:00:31,710
+concluir a sessão sem nenhum alerta.
+Então, sem mais delongas, vamos direto
+
+30
+00:00:31,710 --> 00:00:31,720
+Então, sem mais delongas, vamos direto
+ 
+
+31
+00:00:31,720 --> 00:00:33,470
+Então, sem mais delongas, vamos direto
+ao assunto.
+
+32
+00:00:33,470 --> 00:00:33,480
+ao assunto.
+ 
+
+33
+00:00:33,480 --> 00:00:35,710
+ao assunto.
+Depois de abrirmos o Sliver, precisamos fazer com que
+
+34
+00:00:35,710 --> 00:00:35,720
+Depois de abrirmos o Sliver, precisamos fazer com que
+ 
+
+35
+00:00:35,720 --> 00:00:37,790
+Depois de abrirmos o Sliver, precisamos fazer com que
+nosso ouvinte comece a ouvir.  Basicamente, o receptor é
+
+36
+00:00:37,790 --> 00:00:37,800
+nosso ouvinte comece a ouvir.  Basicamente, o receptor é
+ 
+
+37
+00:00:37,800 --> 00:00:39,750
+nosso ouvinte comece a ouvir.  Basicamente, o receptor é
+quem fica sentado esperando o
+
+38
+00:00:39,750 --> 00:00:39,760
+quem fica sentado esperando o
+ 
+
+39
+00:00:39,760 --> 00:00:42,270
+quem fica sentado esperando o
+implante enviar uma mensagem de retorno.
+
+40
+00:00:42,270 --> 00:00:42,280
+implante enviar uma mensagem de retorno.
+ 
+
+41
+00:00:42,280 --> 00:00:44,590
+implante enviar uma mensagem de retorno.
+No meu caso, vou usar mTLS na
+
+42
+00:00:44,590 --> 00:00:44,600
+No meu caso, vou usar mTLS na
+ 
+
+43
+00:00:44,600 --> 00:00:48,150
+No meu caso, vou usar mTLS na
+porta 443. Trata-se de tráfego criptografado por TLS mútuo
+
+44
+00:00:48,150 --> 00:00:48,160
+porta 443. Trata-se de tráfego criptografado por TLS mútuo
+ 
+
+45
+00:00:48,160 --> 00:00:51,150
+porta 443. Trata-se de tráfego criptografado por TLS mútuo
+.  E a porta 443 se mistura com o
+
+46
+00:00:51,150 --> 00:00:51,160
+.  E a porta 443 se mistura com o
+ 
+
+47
+00:00:51,160 --> 00:00:53,310
+.  E a porta 443 se mistura com o
+tráfego HTTPS normal, então é menos
+
+48
+00:00:53,310 --> 00:00:53,320
+tráfego HTTPS normal, então é menos
+ 
+
+49
+00:00:53,320 --> 00:00:55,390
+tráfego HTTPS normal, então é menos
+suspeita.  Você pode verificar se o
+
+50
+00:00:55,390 --> 00:00:55,400
+suspeita.  Você pode verificar se o
+ 
+
+51
+00:00:55,400 --> 00:00:56,950
+suspeita.  Você pode verificar se o
+listener está em execução com o
+
+52
+00:00:56,950 --> 00:00:56,960
+listener está em execução com o
+ 
+
+53
+00:00:56,960 --> 00:00:58,910
+listener está em execução com o
+comando jobs.
+
+54
+00:00:58,910 --> 00:00:58,920
+comando jobs.
+ 
+
+55
+00:00:58,920 --> 00:01:00,870
+comando jobs.
+Antes de analisarmos a solução, vamos
+
+56
+00:01:00,870 --> 00:01:00,880
+Antes de analisarmos a solução, vamos
+ 
+
+57
+00:01:00,880 --> 00:01:02,150
+Antes de analisarmos a solução, vamos
+dar uma olhada rápida no que o Sliver
+
+58
+00:01:02,150 --> 00:01:02,160
+dar uma olhada rápida no que o Sliver
+ 
+
+59
+00:01:02,160 --> 00:01:04,310
+dar uma olhada rápida no que o Sliver
+realmente nos oferece para trabalhar.
+
+60
+00:01:04,310 --> 00:01:04,320
+realmente nos oferece para trabalhar.
+ 
+
+61
+00:01:04,320 --> 00:01:06,710
+realmente nos oferece para trabalhar.
+Se você executar o comando `generate` com a opção `help`
+
+62
+00:01:06,710 --> 00:01:06,720
+Se você executar o comando `generate` com a opção `help`
+ 
+
+63
+00:01:06,720 --> 00:01:08,750
+Se você executar o comando `generate` com a opção `help`
+no console do Sliver, poderá ver todas
+
+64
+00:01:08,750 --> 00:01:08,760
+no console do Sliver, poderá ver todas
+ 
+
+65
+00:01:08,760 --> 00:01:10,550
+no console do Sliver, poderá ver todas
+as opções disponíveis para gerar um
+
+66
+00:01:10,550 --> 00:01:10,560
+as opções disponíveis para gerar um
+ 
+
+67
+00:01:10,560 --> 00:01:11,750
+as opções disponíveis para gerar um
+implante.
+
+68
+00:01:11,750 --> 00:01:11,760
+implante.
+ 
+
+69
+00:01:11,760 --> 00:01:14,030
+implante.
+Tem muita coisa aqui.  Diferentes
+
+70
+00:01:14,030 --> 00:01:14,040
+Tem muita coisa aqui.  Diferentes
+ 
+
+71
+00:01:14,040 --> 00:01:16,790
+Tem muita coisa aqui.  Diferentes
+protocolos C2, formatos de saída,
+
+72
+00:01:16,790 --> 00:01:16,800
+protocolos C2, formatos de saída,
+ 
+
+73
+00:01:16,800 --> 00:01:19,870
+protocolos C2, formatos de saída,
+limites de execução e codificadores de tráfego.  Mas as que nos
+
+74
+00:01:19,870 --> 00:01:19,880
+limites de execução e codificadores de tráfego.  Mas as que nos
+ 
+
+75
+00:01:19,880 --> 00:01:21,590
+limites de execução e codificadores de tráfego.  Mas as que nos
+interessam hoje estão na
+
+76
+00:01:21,590 --> 00:01:21,600
+interessam hoje estão na
+ 
+
+77
+00:01:21,600 --> 00:01:24,030
+interessam hoje estão na
+seção de opções do shellcode.  Você pode ver
+
+78
+00:01:24,030 --> 00:01:24,040
+seção de opções do shellcode.  Você pode ver
+ 
+
+79
+00:01:24,040 --> 00:01:26,150
+seção de opções do shellcode.  Você pode ver
+a compressão do shellcode, a
+
+80
+00:01:26,150 --> 00:01:26,160
+a compressão do shellcode, a
+ 
+
+81
+00:01:26,160 --> 00:01:28,710
+a compressão do shellcode, a
+entropia do shellcode e algumas outras métricas.
+
+82
+00:01:28,710 --> 00:01:28,720
+entropia do shellcode e algumas outras métricas.
+ 
+
+83
+00:01:28,720 --> 00:01:30,350
+entropia do shellcode e algumas outras métricas.
+Tudo isso já vem integrado ao Sliver por
+
+84
+00:01:30,350 --> 00:01:30,360
+Tudo isso já vem integrado ao Sliver por
+ 
+
+85
+00:01:30,360 --> 00:01:33,390
+Tudo isso já vem integrado ao Sliver por
+padrão.  Sem ferramentas extras, sem plugins.  Então
+
+86
+00:01:33,390 --> 00:01:33,400
+padrão.  Sem ferramentas extras, sem plugins.  Então
+ 
+
+87
+00:01:33,400 --> 00:01:35,150
+padrão.  Sem ferramentas extras, sem plugins.  Então
+vamos usá-lo.
+
+88
+00:01:35,150 --> 00:01:35,160
+vamos usá-lo.
+ 
+
+89
+00:01:35,160 --> 00:01:37,150
+vamos usá-lo.
+Muito bem, vamos gerar um
+
+90
+00:01:37,150 --> 00:01:37,160
+Muito bem, vamos gerar um
+ 
+
+91
+00:01:37,160 --> 00:01:39,830
+Muito bem, vamos gerar um
+arquivo EXE padrão do Sliver.  Sem parâmetros especiais, tudo
+
+92
+00:01:39,830 --> 00:01:39,840
+arquivo EXE padrão do Sliver.  Sem parâmetros especiais, tudo
+ 
+
+93
+00:01:39,840 --> 00:01:41,870
+arquivo EXE padrão do Sliver.  Sem parâmetros especiais, tudo
+padrão.  Isso é o que você obteria se
+
+94
+00:01:41,870 --> 00:01:41,880
+padrão.  Isso é o que você obteria se
+ 
+
+95
+00:01:41,880 --> 00:01:44,230
+padrão.  Isso é o que você obteria se
+simplesmente seguisse um tutorial básico do Sliver.
+
+96
+00:01:44,230 --> 00:01:44,240
+simplesmente seguisse um tutorial básico do Sliver.
+ 
+
+97
+00:01:44,240 --> 00:01:45,910
+simplesmente seguisse um tutorial básico do Sliver.
+Vou instalar isso na máquina virtual do Windows e
+
+98
+00:01:45,910 --> 00:01:45,920
+Vou instalar isso na máquina virtual do Windows e
+ 
+
+99
+00:01:45,920 --> 00:02:38,310
+Vou instalar isso na máquina virtual do Windows e
+ver o que acontece.
+
+100
+00:02:38,310 --> 00:02:38,320
+
+ 
+
+101
+00:02:38,320 --> 00:02:40,110
+ 
+Antes de executarmos qualquer coisa, deixe-me mostrar
+
+102
+00:02:40,110 --> 00:02:40,120
+Antes de executarmos qualquer coisa, deixe-me mostrar
+ 
+
+103
+00:02:40,120 --> 00:02:42,230
+Antes de executarmos qualquer coisa, deixe-me mostrar
+rapidamente a máquina Windows.  Como você
+
+104
+00:02:42,230 --> 00:02:42,240
+rapidamente a máquina Windows.  Como você
+ 
+
+105
+00:02:42,240 --> 00:02:43,750
+rapidamente a máquina Windows.  Como você
+pode ver, o Windows Defender está totalmente
+
+106
+00:02:43,750 --> 00:02:43,760
+pode ver, o Windows Defender está totalmente
+ 
+
+107
+00:02:43,760 --> 00:02:46,470
+pode ver, o Windows Defender está totalmente
+ativado.  A proteção em tempo real está ativada.   A
+
+108
+00:02:46,470 --> 00:02:46,480
+ativado.  A proteção em tempo real está ativada.   A
+ 
+
+109
+00:02:46,480 --> 00:02:48,190
+ativado.  A proteção em tempo real está ativada.   A
+proteção fornecida pela nuvem está ativada.
+
+110
+00:02:48,190 --> 00:02:48,200
+proteção fornecida pela nuvem está ativada.
+ 
+
+111
+00:02:48,200 --> 00:02:50,270
+proteção fornecida pela nuvem está ativada.
+Tudo funcionando com as configurações padrão.  Nada
+
+112
+00:02:50,270 --> 00:02:50,280
+Tudo funcionando com as configurações padrão.  Nada
+ 
+
+113
+00:02:50,280 --> 00:02:52,590
+Tudo funcionando com as configurações padrão.  Nada
+foi desativado ou adulterado.
+
+114
+00:02:52,590 --> 00:02:52,600
+foi desativado ou adulterado.
+ 
+
+115
+00:02:52,600 --> 00:02:54,510
+foi desativado ou adulterado.
+E se verificarmos o histórico de proteção,
+
+116
+00:02:54,510 --> 00:02:54,520
+E se verificarmos o histórico de proteção,
+ 
+
+117
+00:02:54,520 --> 00:02:56,270
+E se verificarmos o histórico de proteção,
+está completamente limpo.  Sem
+
+118
+00:02:56,270 --> 00:02:56,280
+está completamente limpo.  Sem
+ 
+
+119
+00:02:56,280 --> 00:02:58,710
+está completamente limpo.  Sem
+detecções anteriores, um novo começo.
+
+120
+00:02:58,710 --> 00:02:58,720
+detecções anteriores, um novo começo.
+ 
+
+121
+00:02:58,720 --> 00:03:00,110
+detecções anteriores, um novo começo.
+Esta é a instalação padrão do Windows 11
+
+122
+00:03:00,110 --> 00:03:00,120
+Esta é a instalação padrão do Windows 11
+ 
+
+123
+00:03:00,120 --> 00:03:02,830
+Esta é a instalação padrão do Windows 11
+com o Defender totalmente ativo.
+
+124
+00:03:02,830 --> 00:03:02,840
+com o Defender totalmente ativo.
+ 
+
+125
+00:03:02,840 --> 00:03:04,870
+com o Defender totalmente ativo.
+Só para você saber, esta não é uma configuração em
+
+126
+00:03:04,870 --> 00:03:04,880
+Só para você saber, esta não é uma configuração em
+ 
+
+127
+00:03:04,880 --> 00:03:06,870
+Só para você saber, esta não é uma configuração em
+que eu desativei silenciosamente o antivírus em segundo
+
+128
+00:03:06,870 --> 00:03:06,880
+que eu desativei silenciosamente o antivírus em segundo
+ 
+
+129
+00:03:06,880 --> 00:03:28,630
+que eu desativei silenciosamente o antivírus em segundo
+plano.
+
+130
+00:03:28,630 --> 00:03:28,640
+
+ 
+
+131
+00:03:28,640 --> 00:03:30,390
+ 
+E aqui está.  O zagueiro intercepta a bola
+
+132
+00:03:30,390 --> 00:03:30,400
+E aqui está.  O zagueiro intercepta a bola
+ 
+
+133
+00:03:30,400 --> 00:03:31,590
+E aqui está.  O zagueiro intercepta a bola
+imediatamente.
+
+134
+00:03:31,590 --> 00:03:31,600
+imediatamente.
+ 
+
+135
+00:03:31,600 --> 00:03:33,949
+imediatamente.
+Trojan detectado, bloqueando antes mesmo de ser
+
+136
+00:03:33,949 --> 00:03:33,959
+Trojan detectado, bloqueando antes mesmo de ser
+ 
+
+137
+00:03:33,959 --> 00:03:35,030
+Trojan detectado, bloqueando antes mesmo de ser
+executado.
+
+138
+00:03:35,030 --> 00:03:35,040
+executado.
+ 
+
+139
+00:03:35,040 --> 00:03:38,550
+executado.
+Isso é um problema.
+
+140
+00:03:38,550 --> 00:03:38,560
+
+ 
+
+141
+00:03:38,560 --> 00:03:40,830
+ 
+Sliver possui, na verdade, um mecanismo de evasão integrado
+
+142
+00:03:40,830 --> 00:03:40,840
+Sliver possui, na verdade, um mecanismo de evasão integrado
+ 
+
+143
+00:03:40,840 --> 00:03:43,030
+Sliver possui, na verdade, um mecanismo de evasão integrado
+.  O que ele faz é sobrescrever os
+
+144
+00:03:43,030 --> 00:03:43,040
+.  O que ele faz é sobrescrever os
+ 
+
+145
+00:03:43,040 --> 00:03:44,630
+.  O que ele faz é sobrescrever os
+hooks do espaço do usuário.
+
+146
+00:03:44,630 --> 00:03:44,640
+hooks do espaço do usuário.
+ 
+
+147
+00:03:44,640 --> 00:03:46,630
+hooks do espaço do usuário.
+Esses são os mecanismos que o antivírus usa
+
+148
+00:03:46,630 --> 00:03:46,640
+Esses são os mecanismos que o antivírus usa
+ 
+
+149
+00:03:46,640 --> 00:03:48,670
+Esses são os mecanismos que o antivírus usa
+para monitorar o que seu processo está fazendo na
+
+150
+00:03:48,670 --> 00:03:48,680
+para monitorar o que seu processo está fazendo na
+ 
+
+151
+00:03:48,680 --> 00:03:49,830
+para monitorar o que seu processo está fazendo na
+memória.
+
+152
+00:03:49,830 --> 00:03:49,840
+memória.
+ 
+
+153
+00:03:49,840 --> 00:03:51,190
+memória.
+Então, vamos tentar e ver se faz alguma
+
+154
+00:03:51,190 --> 00:03:51,200
+Então, vamos tentar e ver se faz alguma
+ 
+
+155
+00:03:51,200 --> 00:05:19,670
+Então, vamos tentar e ver se faz alguma
+diferença.
+
+156
+00:05:19,670 --> 00:05:19,680
+
+ 
+
+157
+00:05:19,680 --> 00:05:21,630
+ 
+Ainda preso.  A bandeira de evasão sozinha já
+
+158
+00:05:21,630 --> 00:05:21,640
+Ainda preso.  A bandeira de evasão sozinha já
+ 
+
+159
+00:05:21,640 --> 00:05:23,710
+Ainda preso.  A bandeira de evasão sozinha já
+não é suficiente.  Sliver é um
+
+160
+00:05:23,710 --> 00:05:23,720
+não é suficiente.  Sliver é um
+ 
+
+161
+00:05:23,720 --> 00:05:25,670
+não é suficiente.  Sliver é um
+framework muito popular.  É de
+
+162
+00:05:25,670 --> 00:05:25,680
+framework muito popular.  É de
+ 
+
+163
+00:05:25,680 --> 00:05:28,150
+framework muito popular.  É de
+código aberto, bem documentado, o que significa
+
+164
+00:05:28,150 --> 00:05:28,160
+código aberto, bem documentado, o que significa
+ 
+
+165
+00:05:28,160 --> 00:05:30,470
+código aberto, bem documentado, o que significa
+que os fornecedores de antivírus tiveram bastante tempo para
+
+166
+00:05:30,470 --> 00:05:30,480
+que os fornecedores de antivírus tiveram bastante tempo para
+ 
+
+167
+00:05:30,480 --> 00:05:32,550
+que os fornecedores de antivírus tiveram bastante tempo para
+criar assinaturas para ele.
+
+168
+00:05:32,550 --> 00:05:32,560
+criar assinaturas para ele.
+ 
+
+169
+00:05:32,560 --> 00:05:40,190
+criar assinaturas para ele.
+Precisamos de uma abordagem diferente.   É aqui que a coisa
+
+170
+00:05:40,190 --> 00:05:40,200
+
+ 
+
+171
+00:05:40,200 --> 00:05:41,990
+ 
+fica interessante.
+
+172
+00:05:41,990 --> 00:05:42,000
+fica interessante.
+ 
+
+173
+00:05:42,000 --> 00:05:44,750
+fica interessante.
+Em vez de gerar um arquivo EXE do Windows,
+
+174
+00:05:44,750 --> 00:05:44,760
+Em vez de gerar um arquivo EXE do Windows,
+ 
+
+175
+00:05:44,760 --> 00:05:46,830
+Em vez de gerar um arquivo EXE do Windows,
+vamos gerar um shellcode puro.
+
+176
+00:05:46,830 --> 00:05:46,840
+vamos gerar um shellcode puro.
+ 
+
+177
+00:05:46,840 --> 00:05:49,350
+vamos gerar um shellcode puro.
+A diferença é que um arquivo EXE possui um
+
+178
+00:05:49,350 --> 00:05:49,360
+A diferença é que um arquivo EXE possui um
+ 
+
+179
+00:05:49,360 --> 00:05:51,430
+A diferença é que um arquivo EXE possui um
+cabeçalho PE.  É basicamente uma impressão digital
+
+180
+00:05:51,430 --> 00:05:51,440
+cabeçalho PE.  É basicamente uma impressão digital
+ 
+
+181
+00:05:51,440 --> 00:05:53,950
+cabeçalho PE.  É basicamente uma impressão digital
+que diz: "Este é um executável do Windows
+
+182
+00:05:53,950 --> 00:05:53,960
+que diz: "Este é um executável do Windows
+ 
+
+183
+00:05:53,960 --> 00:05:55,830
+que diz: "Este é um executável do Windows
+e aqui está o que ele contém."   O
+
+184
+00:05:55,830 --> 00:05:55,840
+e aqui está o que ele contém."   O
+ 
+
+185
+00:05:55,840 --> 00:05:58,070
+e aqui está o que ele contém."   O
+Defender pode analisar essa estrutura e
+
+186
+00:05:58,070 --> 00:05:58,080
+Defender pode analisar essa estrutura e
+ 
+
+187
+00:05:58,080 --> 00:05:59,670
+Defender pode analisar essa estrutura e
+compará-la com assinaturas Sliver conhecidas
+
+188
+00:05:59,670 --> 00:05:59,680
+compará-la com assinaturas Sliver conhecidas
+ 
+
+189
+00:05:59,680 --> 00:06:01,070
+compará-la com assinaturas Sliver conhecidas
+.   O
+
+190
+00:06:01,070 --> 00:06:01,080
+.   O
+ 
+
+191
+00:06:01,080 --> 00:06:03,550
+.   O
+shellcode bruto não possui isso.  São
+
+192
+00:06:03,550 --> 00:06:03,560
+shellcode bruto não possui isso.  São
+ 
+
+193
+00:06:03,560 --> 00:06:06,030
+shellcode bruto não possui isso.  São
+apenas bytes.  Sem cabeçalho PE, não há estrutura
+
+194
+00:06:06,030 --> 00:06:06,040
+apenas bytes.  Sem cabeçalho PE, não há estrutura
+ 
+
+195
+00:06:06,040 --> 00:06:07,910
+apenas bytes.  Sem cabeçalho PE, não há estrutura
+para o Defender reconhecer.
+
+196
+00:06:07,910 --> 00:06:07,920
+para o Defender reconhecer.
+ 
+
+197
+00:06:07,920 --> 00:06:09,750
+para o Defender reconhecer.
+Além disso, estamos adicionando mais duas
+
+198
+00:06:09,750 --> 00:06:09,760
+Além disso, estamos adicionando mais duas
+ 
+
+199
+00:06:09,760 --> 00:06:11,510
+Além disso, estamos adicionando mais duas
+opções.
+
+200
+00:06:11,510 --> 00:06:11,520
+opções.
+ 
+
+201
+00:06:11,520 --> 00:06:13,630
+opções.
+A primeira é a compressão de shellcode.  Isso
+
+202
+00:06:13,630 --> 00:06:13,640
+A primeira é a compressão de shellcode.  Isso
+ 
+
+203
+00:06:13,640 --> 00:06:15,510
+A primeira é a compressão de shellcode.  Isso
+utiliza algo chamado
+
+204
+00:06:15,510 --> 00:06:15,520
+utiliza algo chamado
+ 
+
+205
+00:06:15,520 --> 00:06:17,790
+utiliza algo chamado
+compressão APLib.  Isso reduz
+
+206
+00:06:17,790 --> 00:06:17,800
+compressão APLib.  Isso reduz
+ 
+
+207
+00:06:17,800 --> 00:06:19,830
+compressão APLib.  Isso reduz
+completamente a carga útil e altera o
+
+208
+00:06:19,830 --> 00:06:19,840
+completamente a carga útil e altera o
+ 
+
+209
+00:06:19,840 --> 00:06:21,950
+completamente a carga útil e altera o
+padrão de bytes.  Sem usar essa opção,
+
+210
+00:06:21,950 --> 00:06:21,960
+padrão de bytes.  Sem usar essa opção,
+ 
+
+211
+00:06:21,960 --> 00:06:25,550
+padrão de bytes.  Sem usar essa opção,
+teríamos um shellcode de 33 megabits.
+
+212
+00:06:25,550 --> 00:06:25,560
+teríamos um shellcode de 33 megabits.
+ 
+
+213
+00:06:25,560 --> 00:06:27,390
+teríamos um shellcode de 33 megabits.
+Mas, usando essa compressão, conseguimos
+
+214
+00:06:27,390 --> 00:06:27,400
+Mas, usando essa compressão, conseguimos
+ 
+
+215
+00:06:27,400 --> 00:06:29,670
+Mas, usando essa compressão, conseguimos
+reduzir o tamanho para 17 megabits e o
+
+216
+00:06:29,670 --> 00:06:29,680
+reduzir o tamanho para 17 megabits e o
+ 
+
+217
+00:06:29,680 --> 00:06:31,670
+reduzir o tamanho para 17 megabits e o
+resultado da compressão não se parece em nada com
+
+218
+00:06:31,670 --> 00:06:31,680
+resultado da compressão não se parece em nada com
+ 
+
+219
+00:06:31,680 --> 00:06:33,310
+resultado da compressão não se parece em nada com
+o original.
+
+220
+00:06:33,310 --> 00:06:33,320
+o original.
+ 
+
+221
+00:06:33,320 --> 00:06:35,750
+o original.
+O segundo é o nível de entropia três.  Esta
+
+222
+00:06:35,750 --> 00:06:35,760
+O segundo é o nível de entropia três.  Esta
+ 
+
+223
+00:06:35,760 --> 00:06:38,350
+O segundo é o nível de entropia três.  Esta
+é a mais importante.  O nível de entropia
+
+224
+00:06:38,350 --> 00:06:38,360
+é a mais importante.  O nível de entropia
+ 
+
+225
+00:06:38,360 --> 00:06:41,190
+é a mais importante.  O nível de entropia
+três aplica geração de nomes aleatórios e
+
+226
+00:06:41,190 --> 00:06:41,200
+três aplica geração de nomes aleatórios e
+ 
+
+227
+00:06:41,200 --> 00:06:43,630
+três aplica geração de nomes aleatórios e
+criptografia simétrica à carga útil.
+
+228
+00:06:43,630 --> 00:06:43,640
+criptografia simétrica à carga útil.
+ 
+
+229
+00:06:43,640 --> 00:06:45,550
+criptografia simétrica à carga útil.
+Cada vez que você executa esse comando,
+
+230
+00:06:45,550 --> 00:06:45,560
+Cada vez que você executa esse comando,
+ 
+
+231
+00:06:45,560 --> 00:06:47,430
+Cada vez que você executa esse comando,
+a saída é diferente.  Não existe
+
+232
+00:06:47,430 --> 00:06:47,440
+a saída é diferente.  Não existe
+ 
+
+233
+00:06:47,440 --> 00:06:49,590
+a saída é diferente.  Não existe
+literalmente nenhum padrão de bytes consistente para
+
+234
+00:06:49,590 --> 00:06:49,600
+literalmente nenhum padrão de bytes consistente para
+ 
+
+235
+00:06:49,600 --> 00:06:51,510
+literalmente nenhum padrão de bytes consistente para
+o antivírus usar como base para gerar uma assinatura
+
+236
+00:06:51,510 --> 00:06:51,520
+o antivírus usar como base para gerar uma assinatura
+ 
+
+237
+00:06:51,520 --> 00:06:52,950
+o antivírus usar como base para gerar uma assinatura
+.
+
+238
+00:06:52,950 --> 00:06:52,960
+.
+ 
+
+239
+00:06:52,960 --> 00:06:54,310
+.
+Portanto, temos três coisas funcionando em
+
+240
+00:06:54,310 --> 00:06:54,320
+Portanto, temos três coisas funcionando em
+ 
+
+241
+00:06:54,320 --> 00:06:57,670
+Portanto, temos três coisas funcionando em
+conjunto: formato de shellcode, compressão
+
+242
+00:06:57,670 --> 00:06:57,680
+conjunto: formato de shellcode, compressão
+ 
+
+243
+00:06:57,680 --> 00:06:59,310
+conjunto: formato de shellcode, compressão
+e criptografia.
+
+244
+00:06:59,310 --> 00:06:59,320
+e criptografia.
+ 
+
+245
+00:06:59,320 --> 00:07:00,590
+e criptografia.
+E nada disso requer
+
+246
+00:07:00,590 --> 00:07:00,600
+E nada disso requer
+ 
+
+247
+00:07:00,600 --> 00:07:02,470
+E nada disso requer
+ferramentas de terceiros.  Está tudo integrado no
+
+248
+00:07:02,470 --> 00:07:02,480
+ferramentas de terceiros.  Está tudo integrado no
+ 
+
+249
+00:07:02,480 --> 00:07:23,790
+ferramentas de terceiros.  Está tudo integrado no
+Sliver.
+
+250
+00:07:23,790 --> 00:07:23,800
+
+ 
+
+251
+00:07:23,800 --> 00:07:25,790
+ 
+Agora, o shellcode por si só não pode simplesmente ser
+
+252
+00:07:25,790 --> 00:07:25,800
+Agora, o shellcode por si só não pode simplesmente ser
+ 
+
+253
+00:07:25,800 --> 00:07:28,430
+Agora, o shellcode por si só não pode simplesmente ser
+executado.  É preciso algo para executá-lo.
+
+254
+00:07:28,430 --> 00:07:28,440
+executado.  É preciso algo para executá-lo.
+ 
+
+255
+00:07:28,440 --> 00:07:31,310
+executado.  É preciso algo para executá-lo.
+Então, estamos escrevendo um pequeno carregador em C.
+
+256
+00:07:31,310 --> 00:07:31,320
+Então, estamos escrevendo um pequeno carregador em C.
+ 
+
+257
+00:07:31,320 --> 00:07:33,110
+Então, estamos escrevendo um pequeno carregador em C.
+Tudo o que isso faz é ler o shellcode do
+
+258
+00:07:33,110 --> 00:07:33,120
+Tudo o que isso faz é ler o shellcode do
+ 
+
+259
+00:07:33,120 --> 00:07:35,350
+Tudo o que isso faz é ler o shellcode do
+disco, alocar alguma memória e executá-
+
+260
+00:07:35,350 --> 00:07:35,360
+disco, alocar alguma memória e executá-
+ 
+
+261
+00:07:35,360 --> 00:07:37,150
+disco, alocar alguma memória e executá-
+lo em uma thread separada.
+
+262
+00:07:37,150 --> 00:07:37,160
+lo em uma thread separada.
+ 
+
+263
+00:07:37,160 --> 00:07:39,030
+lo em uma thread separada.
+Nós fazemos a compilação cruzada para Windows diretamente
+
+264
+00:07:39,030 --> 00:07:39,040
+Nós fazemos a compilação cruzada para Windows diretamente
+ 
+
+265
+00:07:39,040 --> 00:07:41,870
+Nós fazemos a compilação cruzada para Windows diretamente
+do Kali usando o MinGW, que é um
+
+266
+00:07:41,870 --> 00:07:41,880
+do Kali usando o MinGW, que é um
+ 
+
+267
+00:07:41,880 --> 00:07:43,430
+do Kali usando o MinGW, que é um
+compilador cruzado que permite criar
+
+268
+00:07:43,430 --> 00:07:43,440
+compilador cruzado que permite criar
+ 
+
+269
+00:07:43,440 --> 00:08:09,990
+compilador cruzado que permite criar
+binários do Windows no Linux.
+
+270
+00:08:09,990 --> 00:08:10,000
+
+ 
+
+271
+00:08:10,000 --> 00:08:11,390
+ 
+Os dois arquivos,
+
+272
+00:08:11,390 --> 00:08:11,400
+Os dois arquivos,
+ 
+
+273
+00:08:11,400 --> 00:08:13,510
+Os dois arquivos,
+o carregador e o código do shell, são colocados na máquina virtual do Windows.
+
+274
+00:08:13,510 --> 00:08:13,520
+o carregador e o código do shell, são colocados na máquina virtual do Windows.
+ 
+
+275
+00:08:13,520 --> 00:08:15,230
+o carregador e o código do shell, são colocados na máquina virtual do Windows.
+Eles precisam estar na mesma
+
+276
+00:08:15,230 --> 00:08:15,240
+Eles precisam estar na mesma
+ 
+
+277
+00:08:15,240 --> 00:08:45,829
+Eles precisam estar na mesma
+pasta.
+
+278
+00:08:45,829 --> 00:08:45,839
+
+ 
+
+279
+00:08:45,839 --> 00:08:47,270
+ 
+Muito bem, executando o carregador no
+
+280
+00:08:47,270 --> 00:08:47,280
+Muito bem, executando o carregador no
+ 
+
+281
+00:08:47,280 --> 00:08:49,430
+Muito bem, executando o carregador no
+Windows.
+
+282
+00:08:49,430 --> 00:08:49,440
+Windows.
+ 
+
+283
+00:08:49,440 --> 00:09:06,110
+Windows.
+Nenhum alerta do Defender, nada.
+
+284
+00:09:06,110 --> 00:09:06,120
+
+ 
+
+285
+00:09:06,120 --> 00:09:08,190
+ 
+E aqui está a nossa sessão.
+
+286
+00:09:08,190 --> 00:09:08,200
+E aqui está a nossa sessão.
+ 
+
+287
+00:09:08,200 --> 00:09:09,910
+E aqui está a nossa sessão.
+Vamos entrar e confirmar que temos
+
+288
+00:09:09,910 --> 00:09:09,920
+Vamos entrar e confirmar que temos
+ 
+
+289
+00:09:09,920 --> 00:09:37,190
+Vamos entrar e confirmar que temos
+acesso total.
+
+290
+00:09:37,190 --> 00:09:37,200
+
+ 
+
+291
+00:09:37,200 --> 00:09:39,310
+ 
+Resumindo, um executável Sliver padrão
+
+292
+00:09:39,310 --> 00:09:39,320
+Resumindo, um executável Sliver padrão
+ 
+
+293
+00:09:39,320 --> 00:09:42,110
+Resumindo, um executável Sliver padrão
+é detectado imediatamente.  A
+
+294
+00:09:42,110 --> 00:09:42,120
+é detectado imediatamente.  A
+ 
+
+295
+00:09:42,120 --> 00:09:44,110
+é detectado imediatamente.  A
+flag de evasão embutida para seu Sliver
+
+296
+00:09:44,110 --> 00:09:44,120
+flag de evasão embutida para seu Sliver
+ 
+
+297
+00:09:44,120 --> 00:09:46,350
+flag de evasão embutida para seu Sliver
+também não ajuda por si só.  O que
+
+298
+00:09:46,350 --> 00:09:46,360
+também não ajuda por si só.  O que
+ 
+
+299
+00:09:46,360 --> 00:09:48,230
+também não ajuda por si só.  O que
+realmente funciona é a combinação de três
+
+300
+00:09:48,230 --> 00:09:48,240
+realmente funciona é a combinação de três
+ 
+
+301
+00:09:48,240 --> 00:09:50,950
+realmente funciona é a combinação de três
+elementos: o formato shellcode para evitar a
+
+302
+00:09:50,950 --> 00:09:50,960
+elementos: o formato shellcode para evitar a
+ 
+
+303
+00:09:50,960 --> 00:09:52,510
+elementos: o formato shellcode para evitar a
+detecção do cabeçalho PE, a
+
+304
+00:09:52,510 --> 00:09:52,520
+detecção do cabeçalho PE, a
+ 
+
+305
+00:09:52,520 --> 00:09:54,550
+detecção do cabeçalho PE, a
+compressão APLib para alterar o
+
+306
+00:09:54,550 --> 00:09:54,560
+compressão APLib para alterar o
+ 
+
+307
+00:09:54,560 --> 00:09:56,870
+compressão APLib para alterar o
+padrão de bytes e reduzir o tamanho do arquivo, e o
+
+308
+00:09:56,870 --> 00:09:56,880
+padrão de bytes e reduzir o tamanho do arquivo, e o
+ 
+
+309
+00:09:56,880 --> 00:09:58,910
+padrão de bytes e reduzir o tamanho do arquivo, e o
+nível de entropia três para criptografia em
+
+310
+00:09:58,910 --> 00:09:58,920
+nível de entropia três para criptografia em
+ 
+
+311
+00:09:58,920 --> 00:10:00,790
+nível de entropia três para criptografia em
+cada compilação.
+
+312
+00:10:00,790 --> 00:10:00,800
+cada compilação.
+ 
+
+313
+00:10:00,800 --> 00:10:02,870
+cada compilação.
+Combine isso com um carregador C simples e
+
+314
+00:10:02,870 --> 00:10:02,880
+Combine isso com um carregador C simples e
+ 
+
+315
+00:10:02,880 --> 00:10:04,870
+Combine isso com um carregador C simples e
+você terá um bypass funcional usando
+
+316
+00:10:04,870 --> 00:10:04,880
+você terá um bypass funcional usando
+ 
+
+317
+00:10:04,880 --> 00:10:07,390
+você terá um bypass funcional usando
+apenas as opções integradas do Sliver.
+
+318
+00:10:07,390 --> 00:10:07,400
+apenas as opções integradas do Sliver.
+ 
+
+319
+00:10:07,400 --> 00:10:08,790
+apenas as opções integradas do Sliver.
+Se quiserem ver o que vem depois
+
+320
+00:10:08,790 --> 00:10:08,800
+Se quiserem ver o que vem depois
+ 
+
+321
+00:10:08,800 --> 00:10:10,790
+Se quiserem ver o que vem depois
+disso, pós-exploração,
+
+322
+00:10:10,790 --> 00:10:10,800
+disso, pós-exploração,
+ 
+
+323
+00:10:10,800 --> 00:10:12,910
+disso, pós-exploração,
+escalonamento de privilégios, movimentação lateral, deixem um
+
+324
+00:10:12,910 --> 00:10:12,920
+escalonamento de privilégios, movimentação lateral, deixem um
+ 
+
+325
+00:10:12,920 --> 00:10:15,110
+escalonamento de privilégios, movimentação lateral, deixem um
+comentário abaixo.  E se este
+
+326
+00:10:15,110 --> 00:10:15,120
+comentário abaixo.  E se este
+ 
+
+327
+00:10:15,120 --> 00:10:17,110
+comentário abaixo.  E se este
+vídeo te ajudou, por favor, clique no
+
+328
+00:10:17,110 --> 00:10:17,120
+vídeo te ajudou, por favor, clique no
+ 
+
+329
+00:10:17,120 --> 00:10:18,990
+vídeo te ajudou, por favor, clique no
+botão "gostei" e inscreva-se no canal. Até
+
+330
+00:10:18,990 --> 00:10:19,000
+botão "gostei" e inscreva-se no canal. Até
+ 
+
+331
+00:10:19,000 --> 00:10:21,680
+botão "gostei" e inscreva-se no canal. Até
+o próximo vídeo!
+
